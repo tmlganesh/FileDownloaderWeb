@@ -1,0 +1,21 @@
+# Core web framework
+Flask==3.0.0
+Flask-CORS==4.0.0
+Werkzeug==3.0.1
+
+# Torrent handling
+bencode3==1.0.1
+python-libtorrent==2.0.9
+
+# HTTP requests and async support
+aiohttp==3.9.1
+requests==2.31.0
+
+# File handling and utilities
+Pillow==10.1.0
+
+# Development and debugging (optional)
+python-dotenv==1.0.0
+
+# Security (for production deployment)
+gunicorn==21.2.0

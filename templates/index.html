@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TorrentToZip - Convert Torrents to ZIP Files</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-download"></i> TorrentToZip</h1>
+            <p>Convert torrent files to downloadable ZIP archives with unlimited speed</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-card">
+                    <h2><i class="fas fa-cloud-upload-alt"></i> Upload Torrent File</h2>
+                    
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="torrentFile" name="torrent_file" accept=".torrent" required>
+                            <label for="torrentFile" class="file-input-label">
+                                <i class="fas fa-file-plus"></i>
+                                <span>Choose .torrent file or drag & drop here</span>
+                            </label>
+                        </div>
+                        
+                        <div class="options">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="fastMode" name="fast_mode">
+                                <span class="checkmark"></span>
+                                Fast Mode (No compression - Maximum speed)
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary" id="uploadBtn">
+                            <i class="fas fa-rocket"></i> Start Conversion
+                        </button>
+                    </form>
+                    
+                    <div id="uploadStatus" class="status-message" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Active Jobs Section -->
+            <section class="jobs-section">
+                <h2><i class="fas fa-tasks"></i> Active Jobs</h2>
+                <div id="activeJobs" class="jobs-container">
+                    <p class="no-jobs">No active jobs</p>
+                </div>
+            </section>
+
+            <!-- Completed Jobs Section -->
+            <section class="jobs-section">
+                <h2><i class="fas fa-check-circle"></i> Completed Jobs</h2>
+                <div id="completedJobs" class="jobs-container">
+                    <p class="no-jobs">No completed jobs</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Job Details Modal -->
+        <div id="jobModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h3 id="modalTitle"></h3>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 TorrentToZip - High-speed torrent to ZIP converter</p>
+            <div class="features">
+                <span><i class="fas fa-lightning-bolt"></i> Unlimited Speed</span>
+                <span><i class="fas fa-shield-alt"></i> Secure Processing</span>
+                <span><i class="fas fa-cloud"></i> No Registration Required</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
